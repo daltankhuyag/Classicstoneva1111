@@ -11,10 +11,10 @@ export default function SchedulingPage() {
       <div className="fp-page-banner">
         <div className="container">
           <p className="section-label">Classic Stone</p>
-          <h1 className="fp-page-banner-title">Schedule a Consultation</h1>
+          <h1 className="fp-page-banner-title">Free Countertop Quote</h1>
           <p className="fp-page-banner-sub">
-            Book a free consultation with our team — in-person at your site or virtually,
-            on your schedule.
+            Tell us a little about your countertop project. Our team will follow up with
+            pricing and the next available consultation.
           </p>
         </div>
       </div>

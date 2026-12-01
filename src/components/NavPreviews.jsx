@@ -109,6 +109,21 @@ function SchedulePreview({ active }) {
   )
 }
 
+/* Countertop package tiers, for Deals */
+function DealsPreview({ active }) {
+  return (
+    <Preview id="pv-deals" active={active}>
+      <rect className="pv pv-draw" x="70" y="210" width="360" height="100" rx="8" />
+      <rect className="pv pv-soft pv-draw" x="95" y="130" width="100" height="80" rx="4" />
+      <rect className="pv pv-draw" x="200" y="110" width="100" height="100" rx="4" />
+      <rect className="pv pv-soft pv-draw" x="305" y="130" width="100" height="80" rx="4" />
+      <path className="pv pv-draw" d="M95,180 C 125,160 155,190 195,170" />
+      <path className="pv pv-soft pv-draw" d="M215,155 C 245,135 275,175 300,155" />
+      <path className="pv pv-draw" d="M320,175 C 350,155 375,190 405,170" />
+    </Preview>
+  )
+}
+
 const PREVIEW_COMPONENTS = {
   'pv-about': AboutPreview,
   'pv-services': ServicesPreview,
@@ -117,6 +132,7 @@ const PREVIEW_COMPONENTS = {
   'pv-gallery': GalleryPreview,
   'pv-contact': ContactPreview,
   'pv-schedule': SchedulePreview,
+  'pv-deals': DealsPreview,
 }
 
 export default function PreviewFrame({ activeId, caption }) {

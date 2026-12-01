@@ -15,6 +15,7 @@ import SchedulingPage from './pages/SchedulingPage'
 import StoneGalleryPage from './pages/StoneGalleryPage'
 import DoorStylePage from './pages/DoorStylePage'
 import AdUnit from './components/AdUnit'
+import DealsPage from './pages/DealsPage'
 
 const NEWSLETTER_DISMISS_KEY = 'classicstone.newsletter.dismissed'
 const NEWSLETTER_AUTO_DELAY_MS = 12000
@@ -126,6 +127,7 @@ export default function App() {
         <Route path="/remodeling" element={<HomeRemodelingPage />} />
         <Route path="/schedule" element={<SchedulingPage />} />
         <Route path="/stone-gallery" element={<StoneGalleryPage />} />
+        <Route path="/deals" element={<DealsPage />} />
         <Route path="/door-styles/:styleId" element={<DoorStylePage />} />
       </Routes>
       <AdUnit />

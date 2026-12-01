@@ -8,9 +8,10 @@ const MENU_ITEMS = [
   { id: 'stone-gallery', num: '02', word: 'Stone Gallery', tag: 'Natural stone · materials & surfaces', kind: 'route', to: '/stone-gallery', previewId: 'pv-gallery' },
   { id: 'projects', num: '03', word: 'Projects', tag: 'Kitchens · baths · interiors', kind: 'hash', hash: '#featured-projects', previewId: 'pv-remodeling' },
   { id: 'cabinetry', num: '04', word: 'Cabinetry', tag: 'Door styles · finishes · specs', kind: 'route', to: '/cabinetry', previewId: 'pv-services' },
-  { id: 'inspiration', num: '05', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'hash', hash: '#about', previewId: 'pv-floorplans' },
-  { id: 'contact', num: '06', word: 'Contact', tag: 'Arlington · Fairfax, VA', kind: 'hash', hash: '#contact', previewId: 'pv-contact' },
-  { id: 'quote', num: '07', word: 'Request a Quote', tag: 'Free consultation', kind: 'route', to: '/schedule', previewId: 'pv-schedule', isPrimary: true },
+  { id: 'deals', num: '05', word: 'Deals', tag: 'Countertop packages · upgrades', kind: 'route', to: '/deals', previewId: 'pv-deals' },
+  { id: 'inspiration', num: '06', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'hash', hash: '#about', previewId: 'pv-floorplans' },
+  { id: 'contact', num: '07', word: 'Contact', tag: 'Arlington · Fairfax, VA', kind: 'hash', hash: '#contact', previewId: 'pv-contact' },
+  { id: 'quote', num: '08', word: 'Get a Free Quote', tag: 'Simple countertop estimate', kind: 'route', to: '/schedule', previewId: 'pv-schedule', isPrimary: true },
 ]
 
 export default function Navbar() {

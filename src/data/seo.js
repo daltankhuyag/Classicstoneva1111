@@ -50,7 +50,7 @@ export const SEO_PAGES = [
   },
   {
     path: '/schedule',
-    title: 'Schedule a Consultation | Classic Stone',
+    title: 'Free Countertop Quote | Classic Stone',
     description:
       'Book a free consultation with Classic Stone for a Virginia custom build, remodeling project, or natural stone installation.',
     changeFrequency: 'monthly',
@@ -61,6 +61,14 @@ export const SEO_PAGES = [
     title: 'Stone Gallery | Classic Stone',
     description:
       'Browse granite, quartz, quartzite, marble, soapstone, and other natural stone options from Classic Stone.',
+    changeFrequency: 'weekly',
+    priority: '0.8',
+  },
+  {
+    path: '/deals',
+    title: 'Countertop Packages & Deals | Classic Stone',
+    description:
+      'Explore Essential, Signature, and Luxury countertop packages with fabrication, installation, edge profiles, sink options, and upgrades.',
     changeFrequency: 'weekly',
     priority: '0.8',
   },

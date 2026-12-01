@@ -4409,6 +4409,1292 @@ body {
   position: relative;
 }
 
+/* ── Countertop Deals Page ─────────────── */
+.deals-page {
+  background: #f5f1ea;
+  color: #17191d;
+}
+.deals-hero {
+  height: 390px;
+  margin-top: var(--header-offset);
+  position: relative;
+  overflow: hidden;
+  background: #252a31;
+}
+.deals-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.deals-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 24, 30, 0.92) 0%, rgba(18, 24, 30, 0.78) 26%, rgba(18, 24, 30, 0.12) 58%, transparent 100%);
+}
+.deals-hero-copy {
+  position: absolute;
+  left: max(4vw, calc((100% - 1180px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  width: 430px;
+  text-align: center;
+}
+.deals-hero-copy p,
+.deals-hero-copy span {
+  display: block;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.deals-hero-copy p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.deals-hero-copy span {
+  margin: 0.15rem 0 0.7rem;
+  font-size: 0.78rem;
+  color: #dcc9a6;
+}
+.deals-hero-copy h1 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3.1rem, 5vw, 4.8rem);
+  line-height: 0.86;
+  font-weight: 500;
+}
+.deals-packages-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.6rem 1.25rem 2.5rem;
+}
+.deals-package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+}
+.deals-package {
+  position: relative;
+  background: #fff;
+  border: 2px solid #d7d0c5;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(32, 28, 22, 0.11);
+}
+.deals-package--warm {
+  border-color: #c5a36a;
+  transform: translateY(-10px);
+  box-shadow: 0 16px 32px rgba(126, 94, 48, 0.16);
+}
+.deals-package--dark {
+  background: #262735;
+  color: #fff;
+  border-color: #4d4e5c;
+}
+.deals-popular {
+  position: absolute;
+  z-index: 3;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.32rem 1.1rem 0.38rem;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(135deg, #c7a66d, #9c7638);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.deals-package-heading {
+  height: 112px;
+  padding: 1.25rem 1.35rem 0.8rem;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+}
+.deals-package--dark .deals-package-heading {
+  background: #262735;
+}
+.deals-package-heading h2 {
+  margin: 0 0 0.35rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #1c1d20;
+}
+.deals-package--dark .deals-package-heading h2 {
+  color: #fff;
+}
+.deals-package-heading p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.32;
+  color: #444650;
+}
+.deals-package--dark .deals-package-heading p {
+  color: #dce0e7;
+}
+.deals-package-image {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+.deals-package-body {
+  min-height: 230px;
+  padding: 0.85rem 1.25rem 1.1rem;
+  background: #fff;
+  border-radius: 0 0 16px 16px;
+}
+.deals-package--dark .deals-package-body {
+  background: #262735;
+}
+.deals-from {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+}
+.deals-price {
+  margin: -0.12rem 0 0.65rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.deals-price strong {
+  font-size: 2.35rem;
+  font-weight: 700;
+}
+.deals-package ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.deals-package li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0.28rem 0;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+.deals-package li span {
+  color: #ac7d3a;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.deals-card-link {
+  display: none;
+}
+.deals-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  gap: 1.5rem;
+  margin-top: 1.3rem;
+  align-items: start;
+}
+.deals-includes h2,
+.deals-upgrades h2 {
+  margin: 0 0 0.8rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  line-height: 1;
+}
+.deals-includes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  min-height: 110px;
+  align-items: start;
+  border-right: 1px solid #cfc8bc;
+  padding-right: 1rem;
+}
+.deals-included-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.15;
+}
+.deals-included-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.35rem;
+  border: 2px solid #25272d;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.deals-included-item strong {
+  display: block;
+}
+.deals-upgrades {
+  background: #262735;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0.85rem 1.1rem 0.65rem;
+}
+.deals-upgrades h2 {
+  text-align: center;
+  font-size: 1.45rem;
+  margin-bottom: 0.55rem;
+}
+.deals-upgrades dl {
+  margin: 0;
+}
+.deals-upgrades dl div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  padding: 0.16rem 0;
+  font-size: 0.75rem;
+}
+.deals-upgrades dt span {
+  color: #d8b776;
+  margin-right: 0.38rem;
+}
+.deals-upgrades dd {
+  margin: 0;
+  font-weight: 800;
+  text-align: right;
+}
+.deals-actions {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+  min-height: 68px;
+  background: #262735;
+  border-radius: 8px;
+  color: #fff;
+  padding: 0.55rem 0.7rem;
+  overflow: hidden;
+}
+.deals-actions a {
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.78rem;
+  border-right: 1px solid #777985;
+}
+.deals-actions a:last-child {
+  border-right: 0;
+}
+.deals-actions .deals-estimate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border: 0;
+  border-radius: 42px;
+  background: linear-gradient(135deg, #c6a35f, #f0dab1);
+  color: #3a2b18;
+  text-transform: uppercase;
+  font-weight: 800;
+  flex-wrap: wrap;
+  line-height: 1;
+  gap: 0.25rem;
+}
+.deals-estimate strong {
+  width: 100%;
+  margin-top: -0.65rem;
+  font-size: 1.02rem;
+  text-align: center;
+}
+.deals-estimate span {
+  position: absolute;
+  right: 1.5rem;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #4b3a24;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+/* ── Cabinet Deals Package ─────────────── */
+.cabinet-deals-section {
+  background: #f6f2eb;
+  padding-bottom: 1.5rem;
+}
+.cabinet-deals-hero {
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  background: #24272d;
+}
+.cabinet-deals-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.cabinet-deals-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 19, 25, 0.94) 0%, rgba(14, 19, 25, 0.72) 30%, rgba(14, 19, 25, 0.08) 62%, transparent 100%);
+}
+.cabinet-deals-hero-copy {
+  position: absolute;
+  left: max(4vw, calc((100% - 1180px) / 2));
+  top: 50%;
+  width: 440px;
+  transform: translateY(-50%);
+  color: #fff;
+  text-align: center;
+}
+.cabinet-deals-hero-copy p,
+.cabinet-deals-hero-copy span {
+  display: block;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.cabinet-deals-hero-copy p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+.cabinet-deals-hero-copy span {
+  margin: 0.12rem 0 0.45rem;
+  color: #d2b979;
+  font-size: 0.72rem;
+}
+.cabinet-deals-hero-copy h2 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.7rem, 5vw, 4.2rem);
+  line-height: 0.95;
+  font-weight: 500;
+}
+.cabinet-deals-hero-copy div {
+  margin-top: 0.55rem;
+  color: #f1ede5;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-style: italic;
+}
+.cabinet-deals-packages {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.7rem 1.25rem 1.25rem;
+}
+.cabinet-package {
+  border-color: #b7aa91;
+  box-shadow: 0 12px 24px rgba(57, 48, 35, 0.12);
+}
+.cabinet-package.deals-package--warm {
+  border-color: #b08a46;
+  background: #fff;
+}
+.cabinet-package.deals-package--dark {
+  background: #fff;
+  color: #1f2328;
+  border-color: #4d4e5c;
+}
+.cabinet-package.deals-package--dark .deals-package-heading,
+.cabinet-package.deals-package--dark .deals-package-body {
+  background: #fff;
+}
+.cabinet-package.deals-package--dark .deals-package-heading h2,
+.cabinet-package.deals-package--dark .deals-package-heading p {
+  color: #1f2328;
+}
+.cabinet-package .deals-package-heading {
+  height: 118px;
+  text-align: center;
+}
+.cabinet-package .deals-package-heading h2 {
+  margin-bottom: 0.28rem;
+  color: #17191d;
+  font-size: 2.15rem;
+}
+.cabinet-package .deals-package-heading p {
+  min-height: 42px;
+  color: #55534f;
+  font-size: 0.78rem;
+}
+.cabinet-package .deals-package-image {
+  height: 155px;
+}
+.cabinet-package .deals-package-body {
+  min-height: 290px;
+  text-align: left;
+  background: #fff;
+}
+.cabinet-package .deals-from {
+  text-align: center;
+  font-size: 0.9rem;
+}
+.cabinet-package .deals-price {
+  margin: 0.12rem 0 0.65rem;
+  text-align: center;
+  color: #4a351e;
+}
+.cabinet-package .deals-price strong {
+  font-size: 2.15rem;
+}
+.cabinet-package li {
+  margin: 0.25rem 0;
+  font-size: 0.76rem;
+}
+.cabinet-package-link {
+  display: block;
+  margin-top: 0.75rem;
+  border-top: 1px solid #ddd4c6;
+  padding-top: 0.65rem;
+  color: #765730;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.cabinet-upgrades {
+  position: relative;
+  margin-top: 1.5rem;
+  border-top: 1px solid #cbb98e;
+  padding-top: 1.1rem;
+}
+.cabinet-upgrades h2 {
+  position: absolute;
+  top: -1.05rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  padding: 0.35rem 1.8rem;
+  border-radius: 0 0 8px 8px;
+  background: #262832;
+  color: #fff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+.cabinet-upgrades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem 1.4rem;
+  max-width: 820px;
+  margin: 0.95rem auto 0;
+}
+.cabinet-upgrades-grid div {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+}
+.cabinet-upgrades-grid span {
+  color: #a77a3c;
+  font-size: 1rem;
+}
+.cabinet-upgrades-grid b {
+  white-space: nowrap;
+}
+.cabinet-upgrades > p {
+  margin: 0.8rem 0 0;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.7rem;
+  font-style: italic;
+}
+.cabinet-deals-benefits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 1.25rem;
+  border-radius: 7px;
+  background: #262832;
+  color: #fff;
+  overflow: hidden;
+}
+.cabinet-deals-benefits div {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 42px auto;
+  grid-template-rows: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  border-right: 1px solid #777985;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+.cabinet-deals-benefits div:last-child {
+  border-right: 0;
+}
+.cabinet-deals-benefits div > span {
+  grid-row: 1 / 3;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1d5b8;
+  border-radius: 50%;
+  font-size: 0.78rem;
+}
+.cabinet-deals-benefits strong,
+.cabinet-deals-benefits small {
+  line-height: 1.05;
+}
+.cabinet-deals-benefits small {
+  color: #ddd6c8;
+}
+.cabinet-deals-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  text-align: center;
+  color: #33363a;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.cabinet-deals-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.cabinet-deals-footer span span {
+  margin-right: 0.35rem;
+  color: #8a6a3d;
+}
+
+/* ── Bathroom Renovation Package ─────────────── */
+.renovation-deals-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  background: #ede8de;
+}
+.bathroom-deals-section {
+  background: #ede8de;
+  border-top: 1px solid #d2cabd;
+  min-width: 0;
+  padding: 0.4rem 0 0.75rem;
+}
+.bathroom-deals-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  min-height: 470px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #20242b;
+}
+.bathroom-deals-panel {
+  position: relative;
+  z-index: 1;
+  padding: 1.7rem 1.65rem 1.25rem;
+  background:
+    radial-gradient(circle at 80% 100%, rgba(201, 169, 108, 0.08), transparent 35%),
+    linear-gradient(135deg, #222b33 0%, #171b20 100%);
+  color: #fff;
+  text-align: left;
+}
+.bathroom-deals-panel > p,
+.bathroom-deals-panel > span {
+  display: block;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+.bathroom-deals-panel > p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.07em;
+}
+.bathroom-deals-panel > span {
+  color: #d1b777;
+  font-size: 0.58rem;
+  letter-spacing: 0.17em;
+}
+.bathroom-deals-panel h2 {
+  margin: 0.65rem 0 0.7rem;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.35rem, 4vw, 3.35rem);
+  line-height: 0.9;
+  font-weight: 500;
+}
+.bathroom-deals-panel h3 {
+  margin: 0 0 0.7rem;
+  text-align: center;
+  color: #eeece6;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  font-weight: 400;
+}
+.bathroom-services {
+  padding: 0.75rem 0.85rem 0.65rem;
+  border-radius: 8px;
+  background: #f4efe5;
+  color: #202329;
+}
+.bathroom-services strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+}
+.bathroom-services ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bathroom-services li {
+  margin: 0.16rem 0;
+  font-size: 0.72rem;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.bathroom-services li::before {
+  content: '✓';
+  margin-right: 0.45rem;
+  color: #a7783e;
+  font-size: 0.82rem;
+}
+.bathroom-deals-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  background: #d8d0c3;
+}
+.bathroom-deals-gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+.bathroom-deals-main {
+  grid-column: 1 / 3;
+  object-position: center 52%;
+}
+.bathroom-deals-benefits {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(4, 1fr);
+  align-items: center;
+  min-height: 82px;
+  margin-top: 0.75rem;
+  color: #292d31;
+}
+.bathroom-deals-benefits h2 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 0.95;
+  text-align: center;
+}
+.bathroom-deals-benefits h2 strong {
+  color: #17191c;
+}
+.bathroom-deals-benefits div {
+  display: grid;
+  grid-template-columns: 42px auto;
+  grid-template-rows: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  border-left: 1px solid #cabfac;
+  min-height: 62px;
+  padding: 0 0.55rem;
+  text-align: center;
+}
+.bathroom-deals-benefits div span {
+  grid-row: 1 / 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #373b3f;
+  border-radius: 50%;
+  font-size: 1.15rem;
+}
+.bathroom-deals-benefits strong,
+.bathroom-deals-benefits small {
+  display: block;
+  line-height: 1.05;
+}
+.bathroom-deals-footer {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
+  align-items: center;
+  min-height: 74px;
+  margin-top: 0.15rem;
+  border-radius: 8px;
+  background: #232730;
+  color: #fff;
+  overflow: hidden;
+}
+.bathroom-deals-footer a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #74777f;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.72rem;
+}
+.bathroom-deals-footer a:last-child {
+  border-right: 0;
+}
+.bathroom-deals-footer a span {
+  margin-right: 0.35rem;
+  color: #d1b777;
+}
+.bathroom-deals-footer .bathroom-estimate {
+  height: 54px;
+  min-height: 54px;
+  margin: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #bda369, #ecdcb7);
+  color: #3a3021;
+  flex-direction: column;
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.bathroom-estimate strong {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.bathroom-estimate span {
+  position: absolute;
+  right: 1.4rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #403425;
+  font-size: 1.4rem;
+}
+.bathroom-deals-location {
+  margin: 0.55rem 0 0;
+  text-align: center;
+  color: #4d5154;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.bathroom-deals-location span {
+  margin-right: 0.35rem;
+  color: #7d6541;
+}
+
+/* ── Kitchen Renovation Package ─────────────── */
+.kitchen-deals-section {
+  background: #ede8de;
+  border-top: 1px solid #d2cabd;
+  min-width: 0;
+  padding: 0.4rem 0 0.75rem;
+}
+.kitchen-deals-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  min-height: 470px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #20242b;
+}
+.kitchen-deals-panel {
+  padding: 1.7rem 1.65rem 1.25rem;
+  background:
+    radial-gradient(circle at 80% 100%, rgba(201, 169, 108, 0.08), transparent 35%),
+    linear-gradient(135deg, #222b33 0%, #171b20 100%);
+  color: #fff;
+  text-align: left;
+}
+.kitchen-deals-panel > p,
+.kitchen-deals-panel > span {
+  display: block;
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+.kitchen-deals-panel > p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  letter-spacing: 0.07em;
+}
+.kitchen-deals-panel > span {
+  color: #d1b777;
+  font-size: 0.58rem;
+  letter-spacing: 0.17em;
+}
+.kitchen-deals-panel h2 {
+  margin: 0.65rem 0 0.45rem;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.35rem, 4vw, 3.35rem);
+  line-height: 0.9;
+  font-weight: 500;
+}
+.kitchen-deals-panel h3 {
+  margin: 0;
+  text-align: center;
+  color: #f1ede4;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.kitchen-deals-panel h4 {
+  max-width: 330px;
+  margin: 0.45rem auto 0.7rem;
+  text-align: center;
+  color: #d9d8d3;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.kitchen-services {
+  padding: 0.75rem 0.85rem 0.65rem;
+  border-radius: 8px;
+  background: #f4efe5;
+  color: #202329;
+}
+.kitchen-services strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+}
+.kitchen-services ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.kitchen-services li {
+  margin: 0.16rem 0;
+  font-size: 0.72rem;
+  line-height: 1.18;
+  font-weight: 700;
+}
+.kitchen-services li::before {
+  content: '✓';
+  margin-right: 0.45rem;
+  color: #a7783e;
+  font-size: 0.82rem;
+}
+.kitchen-deals-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  background: #d8d0c3;
+}
+.kitchen-deals-gallery img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+.kitchen-deals-main {
+  grid-column: 1 / 3;
+  object-position: center 54%;
+}
+.kitchen-deals-benefits {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(5, 1fr);
+  align-items: center;
+  min-height: 82px;
+  margin-top: 0.75rem;
+  color: #292d31;
+}
+.kitchen-deals-benefits h2 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 0.95;
+  text-align: center;
+}
+.kitchen-deals-benefits div {
+  display: grid;
+  grid-template-columns: 42px auto;
+  grid-template-rows: 1fr 1fr;
+  align-content: center;
+  align-items: center;
+  border-left: 1px solid #cabfac;
+  min-height: 62px;
+  padding: 0 0.55rem;
+  text-align: center;
+}
+.kitchen-deals-benefits div span {
+  grid-row: 1 / 3;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #373b3f;
+  border-radius: 50%;
+  font-size: 1.15rem;
+}
+.kitchen-deals-benefits strong,
+.kitchen-deals-benefits small {
+  display: block;
+  line-height: 1.05;
+}
+.kitchen-deals-footer {
+  display: grid;
+  grid-template-columns: 1.55fr repeat(3, 1fr);
+  align-items: center;
+  min-height: 74px;
+  margin-top: 0.15rem;
+  border-radius: 8px;
+  background: #232730;
+  color: #fff;
+  overflow: hidden;
+}
+.kitchen-deals-footer a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #74777f;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.72rem;
+}
+.kitchen-deals-footer a:last-child {
+  border-right: 0;
+}
+.kitchen-deals-footer a span {
+  margin-right: 0.35rem;
+  color: #d1b777;
+}
+.kitchen-deals-footer .kitchen-estimate {
+  height: 54px;
+  min-height: 54px;
+  margin: 0.4rem 0.55rem;
+  border: 0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #bda369, #ecdcb7);
+  color: #3a3021;
+  flex-direction: column;
+  line-height: 1;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.kitchen-estimate strong {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.kitchen-estimate span {
+  position: absolute;
+  right: 1.4rem;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #403425;
+  font-size: 1.4rem;
+}
+.kitchen-deals-location {
+  margin: 0.55rem 0 0;
+  text-align: center;
+  color: #4d5154;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.kitchen-deals-location span {
+  margin-right: 0.35rem;
+  color: #7d6541;
+}
+
+@media (min-width: 901px) {
+  .bathroom-deals-layout,
+  .kitchen-deals-layout {
+    grid-template-columns: 0.92fr 1.08fr;
+    min-height: 390px;
+  }
+  .bathroom-deals-panel,
+  .kitchen-deals-panel {
+    padding: 1.15rem 0.95rem 0.85rem;
+  }
+  .bathroom-deals-panel h2,
+  .kitchen-deals-panel h2 {
+    margin: 0.45rem 0;
+    font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  }
+  .bathroom-deals-panel h3 {
+    margin-bottom: 0.5rem;
+    font-size: 0.72rem;
+  }
+  .kitchen-deals-panel h3 {
+    font-size: 0.88rem;
+  }
+  .kitchen-deals-panel h4 {
+    margin: 0.35rem auto 0.5rem;
+    font-size: 0.66rem;
+  }
+  .bathroom-services,
+  .kitchen-services {
+    padding: 0.55rem 0.6rem;
+  }
+  .bathroom-services strong,
+  .kitchen-services strong {
+    margin-bottom: 0.25rem;
+    font-size: 0.76rem;
+  }
+  .bathroom-services li,
+  .kitchen-services li {
+    margin: 0.08rem 0;
+    font-size: 0.58rem;
+    line-height: 1.12;
+  }
+  .bathroom-deals-benefits,
+  .kitchen-deals-benefits {
+    min-height: 68px;
+  }
+  .bathroom-deals-benefits h2,
+  .kitchen-deals-benefits h2 {
+    font-size: 0.82rem;
+  }
+  .bathroom-deals-benefits div,
+  .kitchen-deals-benefits div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.08rem;
+    min-height: 58px;
+    padding: 0.25rem 0.12rem;
+  }
+  .bathroom-deals-benefits div span,
+  .kitchen-deals-benefits div span {
+    width: 24px;
+    height: 24px;
+    font-size: 0.78rem;
+  }
+  .bathroom-deals-benefits strong,
+  .bathroom-deals-benefits small,
+  .kitchen-deals-benefits strong,
+  .kitchen-deals-benefits small {
+    max-width: 100%;
+    font-size: 0.52rem;
+    line-height: 1.05;
+    text-align: center;
+  }
+  .bathroom-deals-footer,
+  .kitchen-deals-footer {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 86px;
+    padding: 0.3rem;
+  }
+  .bathroom-deals-footer .bathroom-estimate,
+  .kitchen-deals-footer .kitchen-estimate {
+    grid-column: 1 / -1;
+    min-height: 38px;
+    height: 38px;
+    margin: 0 0 0.2rem;
+    font-size: 0.58rem;
+  }
+  .bathroom-estimate strong,
+  .kitchen-estimate strong {
+    width: auto;
+    margin-top: 0.08rem;
+    font-size: 0.68rem;
+  }
+  .bathroom-estimate span,
+  .kitchen-estimate span {
+    right: 0.55rem;
+    width: 24px;
+    height: 24px;
+    font-size: 1rem;
+  }
+  .bathroom-deals-footer a,
+  .kitchen-deals-footer a {
+    min-height: 28px;
+    min-width: 0;
+    padding: 0.1rem;
+    border: 0;
+    font-size: 0.48rem;
+    overflow-wrap: anywhere;
+  }
+  .bathroom-deals-location,
+  .kitchen-deals-location {
+    margin-top: 0.35rem;
+    font-size: 0.64rem;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .renovation-deals-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .renovation-deals-row {
+    grid-template-columns: 1fr;
+  }
+  .deals-hero {
+    height: 310px;
+  }
+  .deals-hero-copy {
+    left: 4vw;
+  }
+  .deals-package-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .deals-package--warm {
+    transform: none;
+  }
+  .deals-package-heading {
+    height: auto;
+  }
+  .deals-package-image {
+    height: 220px;
+  }
+  .deals-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .deals-includes-grid {
+    border-right: 0;
+  }
+  .deals-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .deals-actions a {
+    border-right: 0;
+  }
+  .deals-estimate span {
+    right: 2.5rem;
+  }
+  .cabinet-deals-hero {
+    height: 300px;
+  }
+  .cabinet-deals-hero-copy {
+    left: 50%;
+    width: 92%;
+    transform: translate(-50%, -50%);
+  }
+  .cabinet-upgrades-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cabinet-deals-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cabinet-deals-benefits div:last-child {
+    grid-column: 1 / 3;
+  }
+  .cabinet-deals-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bathroom-deals-layout {
+    grid-template-columns: 1fr;
+  }
+  .bathroom-deals-gallery {
+    min-height: 360px;
+  }
+  .bathroom-deals-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bathroom-deals-benefits h2 {
+    grid-column: 1 / 3;
+    padding: 0.75rem 0;
+  }
+  .bathroom-deals-benefits div {
+    border-left: 0;
+  }
+  .bathroom-deals-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bathroom-deals-footer a {
+    border-right: 0;
+  }
+  .kitchen-deals-layout {
+    grid-template-columns: 1fr;
+  }
+  .kitchen-deals-gallery {
+    min-height: 360px;
+  }
+  .kitchen-deals-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kitchen-deals-benefits h2 {
+    grid-column: 1 / 3;
+    padding: 0.75rem 0;
+  }
+  .kitchen-deals-benefits div {
+    border-left: 0;
+  }
+  .kitchen-deals-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kitchen-deals-footer a {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .deals-hero {
+    height: 260px;
+  }
+  .deals-hero-overlay {
+    background: rgba(18, 24, 30, 0.48);
+  }
+  .deals-hero-copy {
+    left: 50%;
+    width: 92%;
+    transform: translate(-50%, -50%);
+  }
+  .deals-hero-copy p {
+    font-size: 1.7rem;
+  }
+  .deals-hero-copy h1 {
+    font-size: 3.2rem;
+  }
+  .deals-package-heading h2 {
+    font-size: 2rem;
+  }
+  .deals-package-image {
+    height: 180px;
+  }
+  .deals-includes-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .deals-actions {
+    grid-template-columns: 1fr;
+    padding: 0.7rem;
+  }
+  .deals-actions a:not(.deals-estimate) {
+    min-height: 32px;
+    display: grid;
+    place-items: center;
+  }
+  .deals-estimate span {
+    right: 1.4rem;
+  }
+}
+
 /* ── Floor Plans ─────────────────────────── */
 .floor-plans {
   padding: 6rem 2rem;
@@ -6523,5 +7809,227 @@ body {
   .contact-form textarea {
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* ── Simple Countertop Quote ─────────────────────────── */
+.sc-page-section {
+  padding: 3.5rem 1.25rem 5rem;
+  background: #f5f1ea;
+}
+.stone-quote-form {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.2rem;
+  background: #fff;
+  border: 1px solid #ddd4c7;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(41, 34, 25, 0.10);
+}
+.stone-quote-heading {
+  margin-bottom: 1.8rem;
+  text-align: center;
+}
+.stone-quote-heading h2,
+.stone-quote-confirmation h2 {
+  margin: 0.15rem 0 0.45rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: #242729;
+}
+.stone-quote-heading p,
+.stone-quote-confirmation p {
+  margin: 0;
+  color: #69645d;
+}
+.stone-quote-eyebrow {
+  margin: 0;
+  color: #9b7843;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.stone-quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.stone-quote-grid--bottom {
+  margin-top: 1.5rem;
+}
+.stone-quote-field {
+  min-width: 0;
+}
+.stone-quote-field label,
+.stone-quote-section h3 {
+  display: block;
+  margin: 0 0 0.42rem;
+  color: #343638;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.stone-quote-field label span {
+  color: #88827a;
+  font-weight: 500;
+}
+.stone-quote-field input,
+.stone-quote-field select,
+.stone-quote-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d7d0c5;
+  border-radius: 8px;
+  background: #fbfaf7;
+  color: #25272a;
+  font: inherit;
+  font-size: 0.92rem;
+  outline: none;
+}
+.stone-quote-field input,
+.stone-quote-field select {
+  height: 48px;
+  padding: 0 0.85rem;
+}
+.stone-quote-field textarea {
+  min-height: 110px;
+  padding: 0.8rem 0.85rem;
+  resize: vertical;
+}
+.stone-quote-field input:focus,
+.stone-quote-field select:focus,
+.stone-quote-field textarea:focus {
+  border-color: #b3905d;
+  box-shadow: 0 0 0 3px rgba(179, 144, 93, 0.12);
+}
+.stone-quote-error {
+  display: block;
+  margin-top: 0.35rem;
+  color: #a83b32;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.stone-quote-section {
+  margin-top: 1.5rem;
+}
+.stone-quote-options {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.stone-quote-options label {
+  position: relative;
+  min-height: 58px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px solid #d7d0c5;
+  border-radius: 8px;
+  background: #fbfaf7;
+  color: #47484b;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.stone-quote-options label.selected {
+  border-color: #a78350;
+  background: #eee4d2;
+  color: #2f2a23;
+  box-shadow: inset 0 0 0 1px #a78350;
+}
+.stone-quote-options input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.stone-quote-notes {
+  margin-top: 1.25rem;
+}
+.stone-quote-submit {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 1.25rem;
+  border: 0;
+  border-radius: 8px;
+  background: #24272b;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+.stone-quote-submit:hover {
+  background: #8b6840;
+}
+.stone-quote-contact {
+  margin: 0.8rem 0 0;
+  text-align: center;
+  color: #777169;
+  font-size: 0.78rem;
+}
+.stone-quote-contact a {
+  color: #2e302f;
+  font-weight: 800;
+}
+.stone-quote-confirmation {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #ddd4c7;
+  border-radius: 18px;
+}
+.stone-quote-confirmation-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ede5d5;
+  color: #8b6840;
+  font-size: 2rem;
+}
+.stone-quote-confirmation-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  max-width: 440px;
+  margin: 1.5rem auto 0;
+}
+.stone-quote-confirmation-actions .stone-quote-submit {
+  margin: 0;
+}
+.stone-quote-confirmation-actions button {
+  min-height: 54px;
+  border: 1px solid #d7d0c5;
+  border-radius: 8px;
+  background: #fff;
+  color: #343638;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .sc-page-section {
+    padding: 2rem 0.75rem 3.5rem;
+  }
+  .stone-quote-form {
+    padding: 1.35rem 1rem;
+  }
+  .stone-quote-grid,
+  .stone-quote-confirmation-actions {
+    grid-template-columns: 1fr;
+  }
+  .stone-quote-options {
+    grid-template-columns: 1fr 1fr;
   }
 }
