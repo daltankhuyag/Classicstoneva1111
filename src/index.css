@@ -5473,7 +5473,9 @@ body {
   }
   .bathroom-deals-benefits h2,
   .kitchen-deals-benefits h2 {
-    font-size: 0.82rem;
+    padding: 0 0.12rem;
+    font-size: 0.64rem;
+    line-height: 1;
   }
   .bathroom-deals-benefits div,
   .kitchen-deals-benefits div {
