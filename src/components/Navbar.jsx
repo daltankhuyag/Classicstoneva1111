@@ -6,7 +6,7 @@ import PreviewFrame from './NavPreviews'
 const MENU_ITEMS = [
   { id: 'home', num: '01', word: 'Home', tag: 'Classic stone · design & build', kind: 'hash', hash: '#home', previewId: 'pv-about' },
   { id: 'stone-gallery', num: '02', word: 'Stone Gallery', tag: 'Natural stone · materials & surfaces', kind: 'route', to: '/stone-gallery', previewId: 'pv-gallery' },
-  { id: 'projects', num: '03', word: 'Projects', tag: 'Kitchens · baths · interiors', kind: 'hash', hash: '#featured-projects', previewId: 'pv-remodeling' },
+  { id: 'projects', num: '03', word: 'Projects', tag: 'Kitchens · baths · interiors', kind: 'route', to: '/gallery#project-portfolio', previewId: 'pv-projects' },
   { id: 'cabinetry', num: '04', word: 'Cabinetry', tag: 'Door styles · finishes · specs', kind: 'route', to: '/cabinetry', previewId: 'pv-services' },
   { id: 'deals', num: '05', word: 'Deals', tag: 'Countertop packages · upgrades', kind: 'route', to: '/deals', previewId: 'pv-deals' },
   { id: 'inspiration', num: '06', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'hash', hash: '#about', previewId: 'pv-floorplans' },
@@ -59,6 +59,10 @@ export default function Navbar() {
     }
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (activePreview === 'pv-projects') {
+      return
+    }
+
     const strokes = svg.createDrawable(`#${activePreview} .pv-draw`)
 
     animate(strokes, {
@@ -163,7 +167,7 @@ export default function Navbar() {
                     {item.kind === 'route' ? (
                       <Link
                         to={item.to}
-                        className={`nav-menu-link${item.isPrimary ? ' nav-menu-link--primary' : ''}${pathname === item.to ? ' nav-active' : ''}`}
+                        className={`nav-menu-link${item.isPrimary ? ' nav-menu-link--primary' : ''}${pathname === item.to.split('#')[0] ? ' nav-active' : ''}`}
                         onClick={closeMenu}
                         onMouseEnter={handleFocusPreview}
                         onFocus={handleFocusPreview}

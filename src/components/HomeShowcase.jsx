@@ -108,7 +108,7 @@ export default function HomeShowcase() {
           <p className="showcase-kicker">Featured projects</p>
           <h2 id="featured-title">Spaces made exceptional.</h2>
           <p>From elegant kitchens to luxurious baths, our work brings natural stone to life in extraordinary ways.</p>
-          <a className="showcase-text-link" href="/gallery">View portfolio <span aria-hidden="true">→</span></a>
+          <a className="showcase-text-link" href="/gallery">View project <span aria-hidden="true">→</span></a>
         </div>
         <a className="showcase-featured-main showcase-image-link" href="/gallery" aria-label="Explore our kitchen and bath projects">
           <img

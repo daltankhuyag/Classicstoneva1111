@@ -2264,6 +2264,9 @@ body {
   padding: 4.5rem 0 1rem;
   background: linear-gradient(180deg, #fcfaf7 0%, #f7f3ed 100%);
 }
+.project-portfolio-section {
+  scroll-margin-top: 7rem;
+}
 .inspiration-gallery-head {
   max-width: 760px;
   margin-bottom: 2rem;

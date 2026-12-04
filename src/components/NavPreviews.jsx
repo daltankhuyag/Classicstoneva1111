@@ -1,3 +1,5 @@
+import PROJECT_PHOTOS from '../data/projectPhotos'
+
 const VIEWBOX = '0 0 500 400'
 
 function Preview({ id, active, children }) {
@@ -58,6 +60,31 @@ function RemodelingPreview({ active }) {
       <rect className="pv pv-draw" x="100" y="100" width="300" height="200" />
       <path className="pv pv-soft pv-draw" d="M290,150 a55,55 0 1 1 -38,17" />
       <polyline className="pv pv-soft pv-draw" points="240,151 252,168 269,157" />
+    </Preview>
+  )
+}
+
+function ProjectsPreview({ active }) {
+  const positions = [
+    { x: 24, y: 22 },
+    { x: 258, y: 22 },
+    { x: 24, y: 196 },
+    { x: 258, y: 196 },
+  ]
+
+  return (
+    <Preview id="pv-projects" active={active}>
+      {PROJECT_PHOTOS.map((project, index) => (
+        <image
+          key={project.image}
+          href={project.image}
+          x={positions[index].x}
+          y={positions[index].y}
+          width="218"
+          height="158"
+          preserveAspectRatio="xMidYMid slice"
+        />
+      ))}
     </Preview>
   )
 }
@@ -129,6 +156,7 @@ const PREVIEW_COMPONENTS = {
   'pv-services': ServicesPreview,
   'pv-floorplans': FloorPlansPreview,
   'pv-remodeling': RemodelingPreview,
+  'pv-projects': ProjectsPreview,
   'pv-gallery': GalleryPreview,
   'pv-contact': ContactPreview,
   'pv-schedule': SchedulePreview,
