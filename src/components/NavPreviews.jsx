@@ -74,7 +74,7 @@ function ProjectsPreview({ active }) {
 
   return (
     <Preview id="pv-projects" active={active}>
-      {PROJECT_PHOTOS.map((project, index) => (
+      {PROJECT_PHOTOS.slice(0, positions.length).map((project, index) => (
         <image
           key={project.image}
           href={project.image}

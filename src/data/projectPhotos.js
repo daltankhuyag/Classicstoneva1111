@@ -1,5 +1,15 @@
 const PROJECT_PHOTOS = [
   {
+    title: 'Cha-Teau Fairfax',
+    image: '/Project portfolio/Cha-Teau Fairfax VA.jpeg',
+    alt: 'Custom stone counters and displays at Cha-Teau in Fairfax, Virginia',
+  },
+  {
+    title: 'Gong Cha Eden Center',
+    image: '/Project portfolio/Gong Cha Eden Center VA.jpg',
+    alt: 'Stone counter installation at Gong Cha in Eden Center, Virginia',
+  },
+  {
     title: 'Colada Coffee',
     image: '/Project portfolio/Colada_ArligntonVA.jpg',
     alt: 'Stone service counter at Colada Coffee in Arlington, Virginia',
