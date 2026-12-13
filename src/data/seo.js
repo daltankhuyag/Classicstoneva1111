@@ -72,6 +72,14 @@ export const SEO_PAGES = [
     changeFrequency: 'weekly',
     priority: '0.8',
   },
+  {
+    path: '/vanities',
+    title: 'Custom Stone Vanities | Classic Stone',
+    description:
+      'Explore custom luxury stone vanities with tailored dimensions, premium stone surfaces, sinks, edge profiles, and professional installation.',
+    changeFrequency: 'monthly',
+    priority: '0.8',
+  },
 ]
 
 export function getPageSeo(path) {

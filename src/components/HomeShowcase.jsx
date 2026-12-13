@@ -152,6 +152,48 @@ export default function HomeShowcase() {
         </div>
       </section>
 
+      <section className="showcase-vanity" id="custom-vanities" aria-labelledby="vanity-title">
+        <div className="showcase-vanity-copy">
+          <p className="showcase-kicker">Custom stone vanities</p>
+          <h2 id="vanity-title">Designed for your<br />bathroom. Built for you.</h2>
+          <p>Choose your stone, basin, edge profile, and proportions for a vanity made to fit your space beautifully.</p>
+          <a className="showcase-dark-link" href="/vanities">Explore custom vanities <span aria-hidden="true">→</span></a>
+        </div>
+        <a className="showcase-vanity-image showcase-image-link" href="/vanities" aria-label="Explore custom stone vanities">
+          <img
+            src="/vanity-images/vanity-fluted-travertine.png"
+            alt="Fluted travertine custom stone vanity"
+            loading="lazy"
+          />
+        </a>
+        <div className="showcase-vanity-types" aria-label="Vanity styles">
+          <a href="/vanities">
+            <img
+              src="/vanity-images/vanity-fluted-travertine.png"
+              alt="Fluted Travertine vanity with a sculpted stone cabinet"
+              loading="lazy"
+            />
+            <strong>Fluted Travertine</strong>
+          </a>
+          <a href="/vanities">
+            <img
+              src="/vanity-images/vanity-carrara-console.png"
+              alt="Carrara Console vanity with decorative legs"
+              loading="lazy"
+            />
+            <strong>Carrara Console</strong>
+          </a>
+          <a href="/vanities">
+            <img
+              src="/vanity-images/vanity-calacatta-viola.png"
+              alt="Calacatta Viola floating vanity"
+              loading="lazy"
+            />
+            <strong>Calacatta Viola</strong>
+          </a>
+        </div>
+      </section>
+
       <section className="showcase-cabinetry" id="services" aria-labelledby="cabinetry-title">
         <a className="showcase-cabinetry-image showcase-image-link" href="/schedule" aria-label="Discuss a custom cabinetry project">
           <img
