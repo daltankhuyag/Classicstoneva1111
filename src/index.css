@@ -2883,12 +2883,14 @@ body {
 }
 
 .stone-gallery-preview-image {
+  display: block;
+  width: 100%;
   height: auto;
   aspect-ratio: 127 / 64;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
+  object-fit: contain;
   background-color: #f4f1ec;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .stone-gallery-preview-copy {
@@ -3880,6 +3882,8 @@ body {
   aspect-ratio: 127 / 64;
   object-fit: contain;
   background: #f4f1ec;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 .stone-gallery-card-body {
@@ -4004,9 +4008,13 @@ body {
 .stone-gallery-modal-swatch {
   display: block;
   width: 100%;
-  height: clamp(340px, 52vh, 560px);
+  height: auto;
+  max-height: 560px;
+  aspect-ratio: 127 / 64;
   object-fit: contain;
   background: #f4f1ec;
+  padding: 8px;
+  box-sizing: border-box;
 }
 
 .stone-gallery-modal-body {
@@ -4345,7 +4353,7 @@ body {
   }
 
   .stone-gallery-modal-swatch {
-    height: 260px;
+    max-height: 260px;
   }
 
   .stone-gallery-modal-body {

@@ -872,11 +872,12 @@ export default function StoneGallery() {
                   aria-hidden={index >= featuredStones.length}
                   tabIndex={index >= featuredStones.length ? -1 : undefined}
                 >
-                  <div
-                    className="stone-gallery-preview-image"
-                    style={{ backgroundImage: `url("${stone.image}")` }}
-                    aria-hidden="true"
-                  />
+                    <StoneVisual
+                      stone={stone}
+                      alt={`${stone.name} full slab`}
+                      className="stone-gallery-preview-image"
+                      height={121}
+                    />
                   <span className="stone-gallery-preview-copy">
                     <span className="stone-gallery-preview-type">{formatType(stone.type)}</span>
                     <span className="stone-gallery-preview-name">{stone.name}</span>
