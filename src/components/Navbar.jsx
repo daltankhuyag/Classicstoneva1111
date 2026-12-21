@@ -5,7 +5,7 @@ import PreviewFrame from './NavPreviews'
 
 const MENU_ITEMS = [
   { id: 'home', num: '01', word: 'Home', tag: 'Classic stone · design & build', kind: 'hash', hash: '#home', previewId: 'pv-about' },
-  { id: 'stone-gallery', num: '02', word: 'Stone Gallery', tag: 'Natural stone · materials & surfaces', kind: 'route', to: '/stone-gallery', previewId: 'pv-gallery' },
+  { id: 'stone-gallery', num: '02', word: 'Stone Gallery', tag: 'Full slabs · 127" x 64"', kind: 'route', to: '/stone-gallery', previewId: 'pv-gallery' },
   { id: 'projects', num: '03', word: 'Projects', tag: 'Kitchens · baths · interiors', kind: 'route', to: '/gallery#project-portfolio', previewId: 'pv-projects' },
   { id: 'cabinetry', num: '04', word: 'Cabinetry', tag: 'Door styles · finishes · specs', kind: 'route', to: '/cabinetry', previewId: 'pv-services' },
   { id: 'vanities', num: '05', word: 'Vanities', tag: 'Custom stone · baths · surfaces', kind: 'route', to: '/vanities', previewId: 'pv-services' },
