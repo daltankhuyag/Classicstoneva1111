@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { STONES } from './StoneGallery'
 
 const inspirationImages = [
   {
@@ -16,12 +17,7 @@ const inspirationImages = [
   },
 ]
 
-const materials = [
-  { name: 'Marble', image: '/marble.jpg' },
-  { name: 'Quartzite', image: '/quartzite.jpg' },
-  { name: 'Quartz', image: '/Quartz/Statuario Picasso.JPG' },
-  { name: 'Granite', image: '/Granite.jpg' },
-]
+const showcaseStones = STONES
 
 const heroSlides = [
   '/Inspiration Gallery/inverness-bristol-bay-kitchen-modern-001-23_IG-1240x1240.avif',
@@ -32,6 +28,8 @@ const heroSlides = [
 export default function HomeShowcase() {
   const [activeHeroSlide, setActiveHeroSlide] = useState(0)
   const [isHeroPaused, setIsHeroPaused] = useState(false)
+  const [activeShowcaseStone, setActiveShowcaseStone] = useState(0)
+  const [isShowcasePaused, setIsShowcasePaused] = useState(false)
   const [prefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
@@ -47,6 +45,23 @@ export default function HomeShowcase() {
 
     return () => window.clearTimeout(timerId)
   }, [activeHeroSlide, isHeroPaused, prefersReducedMotion])
+
+  useEffect(() => {
+    if (isShowcasePaused || prefersReducedMotion || showcaseStones.length < 2) {
+      return undefined
+    }
+
+    const timerId = window.setTimeout(() => {
+      setActiveShowcaseStone(index => (index + 1) % showcaseStones.length)
+    }, 5000)
+
+    return () => window.clearTimeout(timerId)
+  }, [activeShowcaseStone, isShowcasePaused, prefersReducedMotion])
+
+  useEffect(() => {
+    const activeThumbnail = document.querySelector('.showcase-slab-thumbnail.is-active')
+    activeThumbnail?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+  }, [activeShowcaseStone, prefersReducedMotion])
 
   const changeHeroSlide = direction => {
     setActiveHeroSlide(index => (index + direction + heroSlides.length) % heroSlides.length)
@@ -143,13 +158,66 @@ export default function HomeShowcase() {
           <p>Explore our curated selection of marble, quartzite, quartz, and granite.</p>
           <a className="showcase-outline-link" href="/stone-gallery">Explore stone gallery <span aria-hidden="true">→</span></a>
         </div>
-        <div className="showcase-material-grid">
-          {materials.map(material => (
-            <a className="showcase-material" href="/stone-gallery" key={material.name}>
-              <img src={material.image} alt="" loading="lazy" />
-              <span>{material.name}</span>
-            </a>
-          ))}
+        <div
+          className="showcase-slab-board"
+          aria-label="Featured stone slabs"
+          onMouseEnter={() => setIsShowcasePaused(true)}
+          onMouseLeave={() => setIsShowcasePaused(false)}
+          onFocusCapture={() => setIsShowcasePaused(true)}
+          onBlurCapture={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsShowcasePaused(false)
+            }
+          }}
+        >
+          <img
+            className="showcase-slab-room"
+            src="/showroom-samples/gallery.webp"
+            alt=""
+            aria-hidden="true"
+          />
+          <div className="showcase-slab-sconces" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div
+            className="showcase-slab-main"
+            style={{ backgroundImage: `url("${showcaseStones[activeShowcaseStone].image}")` }}
+            role="img"
+            aria-label={`${showcaseStones[activeShowcaseStone].name} natural stone slab`}
+          />
+          <button
+            type="button"
+            className="showcase-slab-arrow showcase-slab-arrow-prev"
+            aria-label="Previous stone slab"
+            onClick={() => setActiveShowcaseStone(index => (index - 1 + showcaseStones.length) % showcaseStones.length)}
+          >
+            <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M6 11 1 6l5-5M1 6h14" /></svg>
+          </button>
+          <button
+            type="button"
+            className="showcase-slab-arrow showcase-slab-arrow-next"
+            aria-label="Next stone slab"
+            onClick={() => setActiveShowcaseStone(index => (index + 1) % showcaseStones.length)}
+          >
+            <svg viewBox="0 0 16 12" aria-hidden="true"><path d="m10 1 5 5-5 5m5-5H1" /></svg>
+          </button>
+          <div className="showcase-slab-thumbnails" role="tablist" aria-label="Choose a featured stone">
+            {showcaseStones.map((stone, index) => (
+              <button
+                key={stone.name}
+                type="button"
+                className={`showcase-slab-thumbnail${activeShowcaseStone === index ? ' is-active' : ''}`}
+                onClick={() => setActiveShowcaseStone(index)}
+                role="tab"
+                aria-selected={activeShowcaseStone === index}
+                aria-label={`View ${stone.name}`}
+              >
+                <img src={stone.image} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
