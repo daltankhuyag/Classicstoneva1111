@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 const inspirationImages = [
   {
@@ -237,13 +238,15 @@ export default function HomeShowcase() {
           <p className="showcase-kicker">Inspiration</p>
           <h2 id="inspiration-title">Ideas worth living in.</h2>
           <p>Explore inspiring spaces featuring natural stone.</p>
-          <a className="showcase-text-link" href="/gallery">View inspiration <span aria-hidden="true">→</span></a>
+          <Link className="showcase-text-link" to="/gallery#inspiration-gallery">
+            View inspiration <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="showcase-inspiration-grid">
           {inspirationImages.map(image => (
-            <a className="showcase-image-link" href="/gallery" key={image.src}>
+            <Link className="showcase-image-link" to="/gallery#inspiration-gallery" key={image.src}>
               <img src={image.src} alt={image.alt} loading="lazy" />
-            </a>
+            </Link>
           ))}
         </div>
         <div className="showcase-contact">

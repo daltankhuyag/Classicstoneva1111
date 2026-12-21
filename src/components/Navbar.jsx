@@ -10,8 +10,8 @@ const MENU_ITEMS = [
   { id: 'cabinetry', num: '04', word: 'Cabinetry', tag: 'Door styles · finishes · specs', kind: 'route', to: '/cabinetry', previewId: 'pv-services' },
   { id: 'vanities', num: '05', word: 'Vanities', tag: 'Custom stone · baths · surfaces', kind: 'route', to: '/vanities', previewId: 'pv-services' },
   { id: 'deals', num: '06', word: 'Deals', tag: 'Countertop packages · upgrades', kind: 'route', to: '/deals', previewId: 'pv-deals' },
-  { id: 'inspiration', num: '07', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'hash', hash: '#about', previewId: 'pv-floorplans' },
-  { id: 'contact', num: '08', word: 'Contact', tag: 'Arlington · Fairfax, VA', kind: 'hash', hash: '#contact', previewId: 'pv-contact' },
+  { id: 'inspiration', num: '07', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'route', to: '/gallery#inspiration-gallery', previewId: 'pv-floorplans' },
+  { id: 'contact', num: '08', word: 'Contact', tag: 'Send us a message', kind: 'route', to: '/#contact', previewId: 'pv-contact' },
   { id: 'quote', num: '09', word: 'Get a Free Quote', tag: 'Simple countertop estimate', kind: 'route', to: '/schedule', previewId: 'pv-schedule', isPrimary: true },
 ]
 
@@ -19,7 +19,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activePreview, setActivePreview] = useState(MENU_ITEMS[0].previewId)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const activeItem = MENU_ITEMS.find(item => item.previewId === activePreview) ?? MENU_ITEMS[0]
   const primaryMenuItem = MENU_ITEMS.find(item => item.isPrimary)
   const homeHref = (hash) => pathname === '/' ? hash : `/${hash}`
@@ -33,6 +33,18 @@ export default function Navbar() {
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (hash !== '#contact') {
+      return undefined
+    }
+
+    const frameId = window.requestAnimationFrame(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+
+    return () => window.cancelAnimationFrame(frameId)
+  }, [pathname, hash])
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', menuOpen)
@@ -109,12 +121,11 @@ export default function Navbar() {
                 const href = item.kind === 'route' ? item.to : homeHref(item.hash)
 
                 return (
-                  <a
-                    href={href}
-                    key={item.id}
-                  >
-                    {item.word}
-                  </a>
+                  item.kind === 'route' ? (
+                    <Link to={href} key={item.id}>{item.word}</Link>
+                  ) : (
+                    <a href={href} key={item.id}>{item.word}</a>
+                  )
                 )
               })}
             </nav>

@@ -14,7 +14,6 @@ import HomeRemodelingPage from './pages/HomeRemodelingPage'
 import SchedulingPage from './pages/SchedulingPage'
 import StoneGalleryPage from './pages/StoneGalleryPage'
 import DoorStylePage from './pages/DoorStylePage'
-import AdUnit from './components/AdUnit'
 import DealsPage from './pages/DealsPage'
 import VanitiesPage from './pages/VanitiesPage'
 
@@ -132,7 +131,6 @@ export default function App() {
         <Route path="/vanities" element={<VanitiesPage />} />
         <Route path="/door-styles/:styleId" element={<DoorStylePage />} />
       </Routes>
-      <AdUnit />
       <Footer />
       <NewsletterPopup
         isOpen={isNewsletterOpen}

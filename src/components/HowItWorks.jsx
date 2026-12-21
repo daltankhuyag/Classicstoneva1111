@@ -168,7 +168,7 @@ export default function Services() {
             ))}
           </div>
           <div className="home-inspiration-actions">
-            <a href="/gallery" className="btn btn-fill">View Full Inspiration Gallery</a>
+            <a href="/gallery#inspiration-gallery" className="btn btn-fill">View Full Inspiration Gallery</a>
           </div>
         </div>
       </section>
