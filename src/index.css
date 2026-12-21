@@ -2883,14 +2883,10 @@ body {
 }
 
 .stone-gallery-preview-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 127 / 64;
-  object-fit: contain;
-  background-color: #f4f1ec;
-  padding: 4px;
-  box-sizing: border-box;
+  height: 270px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .stone-gallery-preview-copy {
@@ -3746,15 +3742,6 @@ body {
   color: var(--slate);
 }
 
-.stone-gallery-preview-size,
-.stone-gallery-card-size {
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
 .stone-gallery-intro {
   font-size: 1rem;
   color: var(--muted);
@@ -3878,12 +3865,7 @@ body {
 .stone-gallery-swatch {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 127 / 64;
-  object-fit: contain;
-  background: #f4f1ec;
-  padding: 4px;
-  box-sizing: border-box;
+  height: 110px;
 }
 
 .stone-gallery-card-body {
@@ -4008,13 +3990,8 @@ body {
 .stone-gallery-modal-swatch {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 560px;
-  aspect-ratio: 127 / 64;
-  object-fit: contain;
-  background: #f4f1ec;
-  padding: 8px;
-  box-sizing: border-box;
+  height: clamp(340px, 52vh, 560px);
+  object-fit: cover;
 }
 
 .stone-gallery-modal-body {
@@ -4353,7 +4330,7 @@ body {
   }
 
   .stone-gallery-modal-swatch {
-    max-height: 260px;
+    height: 260px;
   }
 
   .stone-gallery-modal-body {

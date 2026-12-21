@@ -489,7 +489,6 @@ const TYPES = [
 ]
 
 const STONES_PER_PAGE = 8
-const STONE_SLAB_SIZE = '127" x 64"'
 const STONE_PDF_MARGIN = 52
 const STONE_PDF_TEXT = [30, 40, 48]
 const STONE_PDF_MUTED = [107, 115, 123]
@@ -638,7 +637,6 @@ async function downloadStoneInfo(stone) {
   const details = [
     ['Material', formatType(stone.type)],
     ['Origin', stone.origin],
-    ['Slab Size', STONE_SLAB_SIZE],
     ['Maintenance', stone.maint],
     ['Best For', stone.best],
     ['Durability', stone.dur],
@@ -857,7 +855,7 @@ export default function StoneGallery() {
             <h2 className="section-title">Natural stone inspiration for kitchens, baths, and statement surfaces.</h2>
             <p className="stone-gallery-intro">
               Filter by material family, inspect the movement, and open any surface for a closer look at origin,
-              maintenance, durability, and best-fit applications. Full slabs are shown at 127" x 64".
+              maintenance, durability, and best-fit applications.
             </p>
           </div>
 
@@ -872,16 +870,14 @@ export default function StoneGallery() {
                   aria-hidden={index >= featuredStones.length}
                   tabIndex={index >= featuredStones.length ? -1 : undefined}
                 >
-                    <StoneVisual
-                      stone={stone}
-                      alt={`${stone.name} full slab`}
-                      className="stone-gallery-preview-image"
-                      height={121}
-                    />
+                  <div
+                    className="stone-gallery-preview-image"
+                    style={{ backgroundImage: `url("${stone.image}")` }}
+                    aria-hidden="true"
+                  />
                   <span className="stone-gallery-preview-copy">
                     <span className="stone-gallery-preview-type">{formatType(stone.type)}</span>
                     <span className="stone-gallery-preview-name">{stone.name}</span>
-                    <span className="stone-gallery-preview-size">Full slab · {STONE_SLAB_SIZE}</span>
                   </span>
                 </button>
               ))}
@@ -943,7 +939,6 @@ export default function StoneGallery() {
                   <span className="stone-gallery-card-body">
                     <span className="stone-gallery-card-name">{stone.name}</span>
                     <span className="stone-gallery-card-origin">{stone.origin}</span>
-                    <span className="stone-gallery-card-size">Full slab · {STONE_SLAB_SIZE}</span>
                     <span
                       className="stone-gallery-card-type"
                       style={{ backgroundColor: TYPE_COLORS.pill, color: TYPE_COLORS.pillFg }}
@@ -1052,10 +1047,6 @@ export default function StoneGallery() {
                 <div className="stone-gallery-info-cell">
                   <p className="stone-gallery-info-label">Type</p>
                   <p className="stone-gallery-info-value">{formatType(selectedStone.type)}</p>
-                </div>
-                <div className="stone-gallery-info-cell">
-                  <p className="stone-gallery-info-label">Slab Size</p>
-                  <p className="stone-gallery-info-value">{STONE_SLAB_SIZE}</p>
                 </div>
                 <div className="stone-gallery-info-cell">
                   <p className="stone-gallery-info-label">Maintenance</p>
