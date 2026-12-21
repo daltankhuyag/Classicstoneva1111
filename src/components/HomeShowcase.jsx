@@ -53,7 +53,7 @@ export default function HomeShowcase() {
 
     const timerId = window.setTimeout(() => {
       setActiveShowcaseStone(index => (index + 1) % showcaseStones.length)
-    }, 5000)
+    }, 9000)
 
     return () => window.clearTimeout(timerId)
   }, [activeShowcaseStone, isShowcasePaused, prefersReducedMotion])
