@@ -1022,8 +1022,11 @@ body {
   bottom: 16.5%;
   width: 58.85%;
   aspect-ratio: 127 / 64;
-  background-position: center;
-  background-size: cover;
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: subpixel-antialiased;
   border-bottom: 3px solid rgba(25, 20, 16, 0.42);
   box-shadow:
     0 9px 12px rgba(0, 0, 0, 0.34),

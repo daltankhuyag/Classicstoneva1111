@@ -63,6 +63,27 @@ export default function HomeShowcase() {
     activeThumbnail?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' })
   }, [activeShowcaseStone, prefersReducedMotion])
 
+  useEffect(() => {
+    if (!showcaseStones.length) {
+      return undefined
+    }
+
+    const nextStone = showcaseStones[(activeShowcaseStone + 1) % showcaseStones.length]
+    const previousStone = showcaseStones[(activeShowcaseStone - 1 + showcaseStones.length) % showcaseStones.length]
+    const links = [nextStone, previousStone].filter(Boolean).map(stone => {
+      const image = new Image()
+      image.src = stone.image
+      image.decoding = 'async'
+      return image
+    })
+
+    return () => {
+      links.forEach(image => {
+        image.onload = null
+      })
+    }
+  }, [activeShowcaseStone])
+
   const changeHeroSlide = direction => {
     setActiveHeroSlide(index => (index + direction + heroSlides.length) % heroSlides.length)
   }
@@ -181,11 +202,15 @@ export default function HomeShowcase() {
             <span />
             <span />
           </div>
-          <div
+          <img
+            key={showcaseStones[activeShowcaseStone].name}
             className="showcase-slab-main"
-            style={{ backgroundImage: `url("${showcaseStones[activeShowcaseStone].image}")` }}
-            role="img"
-            aria-label={`${showcaseStones[activeShowcaseStone].name} natural stone slab`}
+            src={showcaseStones[activeShowcaseStone].image}
+            alt={`${showcaseStones[activeShowcaseStone].name} natural stone slab`}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            draggable="false"
           />
           <button
             type="button"
