@@ -1,5 +1,10 @@
 const PROJECT_PHOTOS = [
   {
+    title: 'Tour De Jour Countertops',
+    image: '/Project portfolio/Tour De Jour Countertops - Annapolis MD.webp',
+    alt: 'Stone countertop installation at Tour De Jour Countertops in Annapolis, Maryland',
+  },
+  {
     title: 'Cha-Teau Fairfax',
     image: '/Project portfolio/Cha-Teau Fairfax VA.jpeg',
     alt: 'Custom stone counters and displays at Cha-Teau in Fairfax, Virginia',

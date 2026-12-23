@@ -10,7 +10,7 @@ const MENU_ITEMS = [
   { id: 'cabinetry', num: '04', word: 'Cabinetry', tag: 'Door styles · finishes · specs', kind: 'route', to: '/cabinetry', previewId: 'pv-services' },
   { id: 'vanities', num: '05', word: 'Vanities', tag: 'Custom stone · baths · surfaces', kind: 'route', to: '/vanities', previewId: 'pv-services' },
   { id: 'deals', num: '06', word: 'Deals', tag: 'Countertop packages · upgrades', kind: 'route', to: '/deals', previewId: 'pv-deals' },
-  { id: 'inspiration', num: '07', word: 'Inspiration', tag: 'Ideas · stone · design', kind: 'route', to: '/gallery#inspiration-gallery', previewId: 'pv-floorplans' },
+  { id: 'inspiration', num: '07', word: 'Inspiration Gallery', tag: 'Ideas · stone · design', kind: 'route', to: '/inspiration-gallery', previewId: 'pv-floorplans' },
   { id: 'contact', num: '08', word: 'Contact', tag: 'Send us a message', kind: 'route', to: '/#contact', previewId: 'pv-contact' },
   { id: 'quote', num: '09', word: 'Get a Free Quote', tag: 'Simple countertop estimate', kind: 'route', to: '/schedule', previewId: 'pv-schedule', isPrimary: true },
 ]

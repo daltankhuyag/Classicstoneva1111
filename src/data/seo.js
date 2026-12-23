@@ -65,6 +65,14 @@ export const SEO_PAGES = [
     priority: '0.8',
   },
   {
+    path: '/inspiration-gallery',
+    title: 'Inspiration Gallery | Classic Stone',
+    description:
+      'Explore kitchen, bathroom, living room, bar, stone, and cabinetry inspiration from Classic Stone.',
+    changeFrequency: 'weekly',
+    priority: '0.8',
+  },
+  {
     path: '/deals',
     title: 'Countertop Packages & Deals | Classic Stone',
     description:

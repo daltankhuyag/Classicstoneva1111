@@ -331,13 +331,13 @@ export default function HomeShowcase() {
           <p className="showcase-kicker">Inspiration</p>
           <h2 id="inspiration-title">Ideas worth living in.</h2>
           <p>Explore inspiring spaces featuring natural stone.</p>
-          <Link className="showcase-text-link" to="/gallery#inspiration-gallery">
+          <Link className="showcase-text-link" to="/inspiration-gallery">
             View inspiration <span aria-hidden="true">→</span>
           </Link>
         </div>
         <div className="showcase-inspiration-grid">
           {inspirationImages.map(image => (
-            <Link className="showcase-image-link" to="/gallery#inspiration-gallery" key={image.src}>
+            <Link className="showcase-image-link" to="/inspiration-gallery" key={image.src}>
               <img src={image.src} alt={image.alt} loading="lazy" />
             </Link>
           ))}
