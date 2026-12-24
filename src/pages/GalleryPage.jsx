@@ -50,7 +50,11 @@ export default function GalleryPage() {
                 <figcaption className="inspiration-gallery-caption">
                   <span>{project.title}</span>
                   {project.location && <span className="project-location">{project.location}</span>}
-                  {project.stone && <span className="project-stone">Stone: {project.stone}</span>}
+                  {project.stone && (
+                    <span className="project-stone">
+                      Stone: {project.stone}{project.finish ? ` with ${project.finish.toLowerCase()} finish` : ''}
+                    </span>
+                  )}
                 </figcaption>
               </figure>
             ))}
