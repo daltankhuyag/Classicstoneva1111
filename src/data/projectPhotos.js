@@ -1,5 +1,19 @@
 const PROJECT_PHOTOS = [
   {
+    title: 'Tour De Jour Charlottesville',
+    location: 'Charlottesville, VA',
+    stone: 'White Quartz',
+    image: '/Project portfolio/Tour De Jour Charlottesville VA - Front.png',
+    alt: 'Tour De Jour bakery front featuring polished white quartz countertops in Charlottesville, Virginia',
+  },
+  {
+    title: 'Tour De Jour Charlottesville',
+    location: 'Charlottesville, VA',
+    stone: 'White Quartz',
+    image: '/Project portfolio/Tour De Jour Charlottesville VA - Interior.png',
+    alt: 'Tour De Jour bakery interior featuring polished white quartz countertops in Charlottesville, Virginia',
+  },
+  {
     title: 'Tour De Jour Countertops',
     image: '/Project portfolio/Tour De Jour Countertops - Annapolis MD.webp',
     alt: 'Stone countertop installation at Tour De Jour Countertops in Annapolis, Maryland',

@@ -35,7 +35,7 @@ export default function GalleryPage() {
             <h2 className="section-title" id="project-portfolio-title">Craftsmanship in the spaces we create.</h2>
             <div className="divider" />
             <p className="inspiration-gallery-intro">
-              Explore completed stone installations for restaurants and businesses across Northern Virginia.
+              Explore completed stone installations for restaurants and businesses across Virginia.
             </p>
           </div>
           <div className="inspiration-gallery-grid">
@@ -47,7 +47,11 @@ export default function GalleryPage() {
                   className="inspiration-gallery-image"
                   loading="lazy"
                 />
-                <figcaption className="inspiration-gallery-caption">{project.title}</figcaption>
+                <figcaption className="inspiration-gallery-caption">
+                  <span>{project.title}</span>
+                  {project.location && <span className="project-location">{project.location}</span>}
+                  {project.stone && <span className="project-stone">Stone: {project.stone}</span>}
+                </figcaption>
               </figure>
             ))}
           </div>

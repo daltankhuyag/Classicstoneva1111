@@ -2741,11 +2741,19 @@ body {
   background: #ece6dc;
 }
 .inspiration-gallery-caption {
+  display: flex;
+  flex-direction: column;
   padding: 0.95rem 1rem 1.05rem;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--slate);
   line-height: 1.5;
+}
+.project-location,
+.project-stone {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 .home-inspiration-section {
