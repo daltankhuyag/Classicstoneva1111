@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { STONES } from './StoneGallery'
 
@@ -19,32 +19,80 @@ const inspirationImages = [
 
 const showcaseStones = STONES
 
-const heroSlides = [
-  '/Inspiration Gallery/inverness-bristol-bay-kitchen-modern-001-23_IG-1240x1240.avif',
-  '/Inspiration Gallery/seacourt-kitchen-carter-dodd-001-24_IG-1240x1240.avif',
-  '/Kitchen island design/0.4.jpg',
+const heroMaterials = [
+  {
+    id: 'marble',
+    name: 'Marble',
+    type: 'Natural stone',
+    tagline: 'Expressive movement',
+    image: '/material-gallery/marble.jpg',
+    alt: 'White marble with expressive charcoal and gold veins',
+    description: 'A timeless surface defined by expressive mineral veining and variation from slab to slab.',
+    character: 'Distinctive veining',
+    applications: 'Vanities, islands, wall features',
+    fallback: '#c3beb2',
+  },
+  {
+    id: 'quartzite',
+    name: 'Quartzite',
+    type: 'Natural stone',
+    tagline: 'Crystalline depth',
+    image: '/material-gallery/quartzite.jpg',
+    alt: 'Beige and ivory quartzite with layered mineral texture',
+    description: 'Layered crystalline movement, with subtle mineral detail and a palette ranging from warm neutrals to dramatic color.',
+    character: 'Crystalline, layered movement',
+    applications: 'Countertops, islands, backsplash',
+    fallback: '#d7c5a5',
+  },
+  {
+    id: 'quartz',
+    name: 'Quartz',
+    type: 'Engineered surface',
+    tagline: 'Refined consistency',
+    image: '/material-gallery/quartz.jpg',
+    alt: 'Light engineered quartz with delicate veins',
+    description: 'A controlled stone-inspired surface aesthetic, ranging from understated solids to finely detailed veins.',
+    character: 'Consistent, refined patterns',
+    applications: 'Countertops, vanities, backsplash',
+    fallback: '#e5e4de',
+  },
+  {
+    id: 'soapstone',
+    name: 'Soapstone',
+    type: 'Natural stone',
+    tagline: 'Soft, quiet texture',
+    image: '/material-gallery/soapstone.jpg',
+    alt: 'Deep gray-green soapstone with white veining',
+    description: 'A quiet, tactile material with a rich dark palette and subtle natural markings.',
+    character: 'Muted, soft visual texture',
+    applications: 'Countertops, sinks, hearths',
+    fallback: '#414b44',
+  },
+  {
+    id: 'terrazzo',
+    name: 'Terrazzo',
+    type: 'Composite surface',
+    tagline: 'A rhythm of fragments',
+    image: '/material-gallery/terrazzo.jpg',
+    alt: 'Off-white terrazzo with dark and terracotta stone chips',
+    description: 'An expressive composition of stone fragments in a continuous matrix, offering playful scale and color combinations.',
+    character: 'Decorative aggregate chips',
+    applications: 'Vanities, counters, wall features',
+    fallback: '#e5e0d0',
+  },
 ]
 
 export default function HomeShowcase() {
-  const [activeHeroSlide, setActiveHeroSlide] = useState(0)
-  const [isHeroPaused, setIsHeroPaused] = useState(false)
+  const [activeHeroMaterialId, setActiveHeroMaterialId] = useState('marble')
+  const [heroLayout, setHeroLayout] = useState('focus')
+  const [heroZoom, setHeroZoom] = useState(1)
   const [activeShowcaseStone, setActiveShowcaseStone] = useState(0)
   const [isShowcasePaused, setIsShowcasePaused] = useState(false)
   const [prefersReducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   )
-
-  useEffect(() => {
-    if (isHeroPaused || prefersReducedMotion) {
-      return undefined
-    }
-
-    const timerId = window.setTimeout(() => {
-      setActiveHeroSlide(index => (index + 1) % heroSlides.length)
-    }, 6500)
-
-    return () => window.clearTimeout(timerId)
-  }, [activeHeroSlide, isHeroPaused, prefersReducedMotion])
+  const heroDialogRef = useRef(null)
+  const heroTileRefs = useRef([])
 
   useEffect(() => {
     if (isShowcasePaused || prefersReducedMotion || showcaseStones.length < 2) {
@@ -84,60 +132,134 @@ export default function HomeShowcase() {
     }
   }, [activeShowcaseStone])
 
-  const changeHeroSlide = direction => {
-    setActiveHeroSlide(index => (index + direction + heroSlides.length) % heroSlides.length)
+  const activeHeroMaterial = heroMaterials.find(material => material.id === activeHeroMaterialId) || heroMaterials[0]
+
+  const handleHeroTileKeyDown = (event, index) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+      return
+    }
+
+    event.preventDefault()
+    const direction = event.key === 'ArrowRight' ? 1 : -1
+    const nextIndex = (index + direction + heroMaterials.length) % heroMaterials.length
+    setActiveHeroMaterialId(heroMaterials[nextIndex].id)
+    heroTileRefs.current[nextIndex]?.focus()
+  }
+
+  const openHeroTexture = () => {
+    setHeroZoom(1)
+    heroDialogRef.current?.showModal()
   }
 
   return (
     <main className="home-showcase">
       <section
-        className="showcase-hero"
+        className="showcase-hero material-hero"
         id="home"
-        aria-labelledby="showcase-title"
-        aria-roledescription="carousel"
-        aria-label="Featured Classic Stone spaces"
-        onMouseEnter={() => setIsHeroPaused(true)}
-        onMouseLeave={() => setIsHeroPaused(false)}
-        onFocusCapture={() => setIsHeroPaused(true)}
-        onBlurCapture={event => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setIsHeroPaused(false)
-          }
-        }}
+        aria-labelledby="material-hero-title"
       >
-        {heroSlides.map((image, index) => (
-          <img
-            key={image}
-            className={`showcase-hero-image${activeHeroSlide === index ? ' is-active' : ''}`}
-            src={image}
-            alt=""
-            loading={index === 0 ? 'eager' : 'lazy'}
-            aria-hidden="true"
-          />
-        ))}
-        <div className="showcase-hero-shade" />
-        <div className="showcase-hero-copy">
-          <p className="showcase-eyebrow">Natural stone · Timeless design</p>
-          <h1 id="showcase-title">Natural Stone.<br />Timeless Spaces.</h1>
-          <p className="showcase-hero-description">
-            Premium stone surfaces, custom cabinetry, and exceptional craftsmanship.
-          </p>
-          <a className="showcase-button" href="/stone-gallery">
-            Explore Stone Gallery <span aria-hidden="true">→</span>
-          </a>
+        <div className="material-hero-inner">
+          <div className="material-hero-heading">
+            <div className="material-hero-title-wrap">
+              <h1 id="material-hero-title">Material <em>in its purest form.</em></h1>
+            </div>
+            <div className="material-hero-heading-side">
+              <p>Explore the character of stone, from natural veining to modern composite surfaces.</p>
+              <div className="material-mode-switch" role="group" aria-label="Gallery layout">
+                {['focus', 'grid'].map(mode => (
+                  <button
+                    key={mode}
+                    type="button"
+                    className={`material-mode${heroLayout === mode ? ' is-active' : ''}`}
+                    onClick={() => setHeroLayout(mode)}
+                    aria-pressed={heroLayout === mode}
+                  >
+                    {mode === 'focus' ? 'Focus' : 'Gallery'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="material-collection" aria-label="Material categories">
+            <div className="material-tiles" data-mode={heroLayout}>
+              {heroMaterials.map((material, index) => (
+                <button
+                  key={material.id}
+                  ref={element => { heroTileRefs.current[index] = element }}
+                  type="button"
+                  className={`material-tile${activeHeroMaterialId === material.id ? ' is-selected' : ''}`}
+                  style={{ '--tile-index': index, '--tile-fallback': material.fallback }}
+                  onClick={() => setActiveHeroMaterialId(material.id)}
+                  onKeyDown={event => handleHeroTileKeyDown(event, index)}
+                  aria-pressed={activeHeroMaterialId === material.id}
+                  aria-label={`Explore ${material.name}`}
+                >
+                  <img src={material.image} alt={material.alt} draggable="false" loading={index === 0 ? 'eager' : 'lazy'} />
+                  <span className="material-tile-shade" />
+                  <span className="material-tile-info">
+                    <span className="material-tile-type">{material.type}</span>
+                    <span className="material-tile-name">{material.name}</span>
+                    <span className="material-tile-tagline">{material.tagline}</span>
+                  </span>
+                  <span className="material-tile-icon" aria-hidden="true">+</span>
+                </button>
+              ))}
+            </div>
+            <div className="material-gallery-footer">
+              <p>Select a material to discover its character.</p>
+              <span>Illustrative stone textures</span>
+            </div>
+          </div>
+
+          <section className="material-detail" aria-live="polite" aria-labelledby="material-detail-title">
+            <div className="material-detail-image">
+              <img key={activeHeroMaterial.id} src={activeHeroMaterial.image} alt={`${activeHeroMaterial.name} texture`} />
+            </div>
+            <div className="material-detail-copy">
+              <p className="material-detail-type">{activeHeroMaterial.type}</p>
+              <h2 id="material-detail-title">{activeHeroMaterial.name}</h2>
+              <p className="material-detail-description">{activeHeroMaterial.description}</p>
+              <dl>
+                <div>
+                  <dt>Surface character</dt>
+                  <dd>{activeHeroMaterial.character}</dd>
+                </div>
+                <div>
+                  <dt>Common applications</dt>
+                  <dd>{activeHeroMaterial.applications}</dd>
+                </div>
+              </dl>
+              <button type="button" className="material-inspect-button" onClick={openHeroTexture}>Inspect texture</button>
+            </div>
+          </section>
         </div>
-        <a className="showcase-scroll" href="#featured-projects">Discover Classic Stone</a>
-        <div className="showcase-hero-controls" role="group" aria-label="Featured space controls">
-          <span aria-live="polite" aria-atomic="true">
-            {String(activeHeroSlide + 1).padStart(2, '0')} <i /> {String(heroSlides.length).padStart(2, '0')}
-          </span>
-          <button type="button" aria-label="Previous featured space" onClick={() => changeHeroSlide(-1)}>
-            <svg viewBox="0 0 16 12" aria-hidden="true"><path d="M6 11 1 6l5-5M1 6h14" /></svg>
-          </button>
-          <button type="button" aria-label="Next featured space" onClick={() => changeHeroSlide(1)}>
-            <svg viewBox="0 0 16 12" aria-hidden="true"><path d="m10 1 5 5-5 5m5-5H1" /></svg>
-          </button>
-        </div>
+
+        <dialog
+          ref={heroDialogRef}
+          className="material-viewer"
+          aria-labelledby="material-viewer-title"
+          onClick={event => {
+            if (event.target === event.currentTarget) {
+              heroDialogRef.current?.close()
+            }
+          }}
+        >
+          <div className="material-viewer-header">
+            <div>
+              <h2 id="material-viewer-title">{activeHeroMaterial.name}</h2>
+              <span>Illustrative texture</span>
+            </div>
+            <button type="button" aria-label="Close texture viewer" onClick={() => heroDialogRef.current?.close()}>×</button>
+          </div>
+          <div className="material-viewer-image">
+            <img src={activeHeroMaterial.image} alt={`${activeHeroMaterial.name} texture detail`} style={{ transform: `scale(${heroZoom})` }} />
+          </div>
+          <label className="material-viewer-zoom">
+            Texture zoom
+            <input type="range" min="1" max="3" step="0.1" value={heroZoom} onChange={event => setHeroZoom(Number(event.target.value))} />
+          </label>
+        </dialog>
       </section>
 
       <section className="showcase-featured" id="featured-projects" aria-labelledby="featured-title">

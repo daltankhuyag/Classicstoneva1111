@@ -95,7 +95,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className={`navbar-wrap ${scrolled ? 'scrolled' : ''}${menuOpen ? ' menu-open' : ''}${pathname !== '/' ? ' page-nav' : ''}`}>
+      <div className={`navbar-wrap ${scrolled ? 'scrolled' : ''}${menuOpen ? ' menu-open' : ''}${pathname !== '/' ? ' page-nav' : ' home-material-nav'}`}>
         <div className="topbar">
           <div className="topbar-inner">
             <a className="topbar-item" href="tel:+12022270788">
