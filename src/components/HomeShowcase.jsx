@@ -93,6 +93,7 @@ export default function HomeShowcase() {
   )
   const heroDialogRef = useRef(null)
   const heroTileRefs = useRef([])
+  const showcaseThumbnailsRef = useRef(null)
 
   useEffect(() => {
     if (isShowcasePaused || prefersReducedMotion || showcaseStones.length < 2) {
@@ -107,8 +108,22 @@ export default function HomeShowcase() {
   }, [activeShowcaseStone, isShowcasePaused, prefersReducedMotion])
 
   useEffect(() => {
-    const activeThumbnail = document.querySelector('.showcase-slab-thumbnail.is-active')
-    activeThumbnail?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+    const thumbnails = showcaseThumbnailsRef.current
+    const activeThumbnail = thumbnails?.querySelector('.showcase-slab-thumbnail.is-active')
+
+    if (!thumbnails || !activeThumbnail) {
+      return
+    }
+
+    const containerBounds = thumbnails.getBoundingClientRect()
+    const thumbnailBounds = activeThumbnail.getBoundingClientRect()
+    const offset = thumbnailBounds.left < containerBounds.left
+      ? thumbnailBounds.left - containerBounds.left
+      : Math.max(0, thumbnailBounds.right - containerBounds.right)
+
+    if (offset !== 0) {
+      thumbnails.scrollTo({ left: thumbnails.scrollLeft + offset, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+    }
   }, [activeShowcaseStone, prefersReducedMotion])
 
   useEffect(() => {
@@ -350,7 +365,7 @@ export default function HomeShowcase() {
           >
             <svg viewBox="0 0 16 12" aria-hidden="true"><path d="m10 1 5 5-5 5m5-5H1" /></svg>
           </button>
-          <div className="showcase-slab-thumbnails" role="tablist" aria-label="Choose a featured stone">
+          <div ref={showcaseThumbnailsRef} className="showcase-slab-thumbnails" role="tablist" aria-label="Choose a featured stone">
             {showcaseStones.map((stone, index) => (
               <button
                 key={stone.name}
