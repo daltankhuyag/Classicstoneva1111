@@ -488,7 +488,7 @@ const TYPES = [
   ['soapstone', 'Soapstone'],
 ]
 
-const STONES_PER_PAGE = 8
+const STONES_PER_PAGE = 12
 const STONE_PDF_MARGIN = 52
 const STONE_PDF_TEXT = [30, 40, 48]
 const STONE_PDF_MUTED = [107, 115, 123]
@@ -757,11 +757,39 @@ export default function StoneGallery() {
   const [activeType, setActiveType] = useState('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
+  const [savedStones, setSavedStones] = useState([])
+  const [savedLoaded, setSavedLoaded] = useState(false)
+  const [showSaved, setShowSaved] = useState(false)
   const [selectedStone, setSelectedStone] = useState(null)
   const [isDownloading, setIsDownloading] = useState(false)
   const cardCanvasRefs = useRef(new Map())
   const modalCanvasRef = useRef(null)
   const modalRef = useRef(null)
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('classic-stone-gallery-favorites') || '[]')
+      if (Array.isArray(saved)) {
+        setSavedStones(saved.filter((name) => typeof name === 'string' && STONES.some((stone) => stone.name === name)))
+      }
+    } catch (error) {
+      console.error('Unable to load saved stone favorites.', error)
+    } finally {
+      setSavedLoaded(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!savedLoaded) {
+      return
+    }
+
+    try {
+      localStorage.setItem('classic-stone-gallery-favorites', JSON.stringify(savedStones))
+    } catch (error) {
+      console.error('Unable to save stone favorites.', error)
+    }
+  }, [savedLoaded, savedStones])
 
   const visibleStones = useMemo(() => {
     const normalizedQuery = searchQuery.trim().toLowerCase()
@@ -770,6 +798,10 @@ export default function StoneGallery() {
       const matchesType = activeType === 'all' || stone.type === activeType
 
       if (!matchesType) {
+        return false
+      }
+
+      if (showSaved && !savedStones.includes(stone.name)) {
         return false
       }
 
@@ -788,9 +820,9 @@ export default function StoneGallery() {
 
       return searchableText.includes(normalizedQuery)
     })
-  }, [activeType, searchQuery])
+  }, [activeType, savedStones, searchQuery, showSaved])
 
-  const shouldPaginate = activeType !== 'all' || searchQuery.trim() !== ''
+  const shouldPaginate = activeType !== 'all' || searchQuery.trim() !== '' || showSaved
 
   const pageCount = shouldPaginate ? Math.ceil(visibleStones.length / STONES_PER_PAGE) : 1
 
@@ -805,10 +837,17 @@ export default function StoneGallery() {
 
   const featuredStones = useMemo(() => STONES, [])
   const marqueeStones = useMemo(() => [...featuredStones, ...featuredStones], [featuredStones])
+  const toggleSavedStone = (stoneName) => {
+    setSavedStones((current) => (
+      current.includes(stoneName)
+        ? current.filter((name) => name !== stoneName)
+        : [...current, stoneName]
+    ))
+  }
 
   useEffect(() => {
     setCurrentPage(1)
-  }, [activeType, searchQuery])
+  }, [activeType, searchQuery, showSaved])
 
   useEffect(() => {
     if (currentPage > pageCount) {
@@ -819,7 +858,7 @@ export default function StoneGallery() {
   useEffect(() => {
     paginatedStones.forEach((stone) => {
       const canvas = cardCanvasRefs.current.get(stone.name)
-      drawSwatch(canvas, stone, 110)
+      drawSwatch(canvas, stone, 225)
     })
   }, [paginatedStones])
 
@@ -884,71 +923,105 @@ export default function StoneGallery() {
             </div>
           </div>
 
-          <div className="stone-gallery-filter-label">Stone type</div>
-          <div className="stone-gallery-chips" role="tablist" aria-label="Stone type filters">
-            {TYPES.map(([value, label]) => (
+          <div className="stone-gallery-toolbar">
+            <div className="stone-gallery-filter-group">
+              <div className="stone-gallery-filter-label">Stone type</div>
+              <div className="stone-gallery-chips" role="tablist" aria-label="Stone type filters">
+                {TYPES.map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={`stone-gallery-chip${activeType === value ? ' is-active' : ''}`}
+                    onClick={() => setActiveType(value)}
+                    aria-pressed={activeType === value}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="stone-gallery-tools">
+              <div className="stone-gallery-search-row">
+                <label className="stone-gallery-search-label sr-only" htmlFor="stone-gallery-search">Search samples</label>
+                <input
+                  id="stone-gallery-search"
+                  type="search"
+                  className="stone-gallery-search-input"
+                  placeholder="Search stone, color..."
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                />
+              </div>
               <button
-                key={value}
                 type="button"
-                className={`stone-gallery-chip${activeType === value ? ' is-active' : ''}`}
-                onClick={() => setActiveType(value)}
-                aria-pressed={activeType === value}
+                className={`stone-gallery-saved${showSaved ? ' is-active' : ''}`}
+                onClick={() => setShowSaved((current) => !current)}
+                aria-pressed={showSaved}
               >
-                {label}
+                Saved ({savedStones.length})
               </button>
-            ))}
+            </div>
           </div>
 
-          <div className="stone-gallery-search-row">
-            <label className="stone-gallery-search-label" htmlFor="stone-gallery-search">Search samples</label>
-            <input
-              id="stone-gallery-search"
-              type="search"
-              className="stone-gallery-search-input"
-              placeholder="Search by name, origin, type, or use"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-            />
-          </div>
+          <p className="stone-gallery-count" aria-live="polite">
+            {visibleStones.length} {visibleStones.length === 1 ? 'stone sample' : 'stone samples'}
+          </p>
 
           <div className="stone-gallery-divider" />
 
           {paginatedStones.length > 0 ? (
             <div className="stone-gallery-grid">
-              {paginatedStones.map((stone) => {
-              return (
-                <button
-                  key={stone.name}
-                  type="button"
-                  className="stone-gallery-card"
-                  onClick={() => setSelectedStone(stone)}
-                >
-                  <StoneVisual
-                    stone={stone}
-                    alt={stone.name}
-                    className="stone-gallery-swatch"
-                    height={110}
-                    canvasRef={(node) => {
-                      if (node) {
-                        cardCanvasRefs.current.set(stone.name, node)
-                      } else {
-                        cardCanvasRefs.current.delete(stone.name)
-                      }
-                    }}
-                  />
-                  <span className="stone-gallery-card-body">
-                    <span className="stone-gallery-card-name">{stone.name}</span>
-                    <span className="stone-gallery-card-origin">{stone.origin}</span>
-                    <span
-                      className="stone-gallery-card-type"
-                      style={{ backgroundColor: TYPE_COLORS.pill, color: TYPE_COLORS.pillFg }}
+              {paginatedStones.map((stone) => (
+                <article className="stone-gallery-card" key={stone.name}>
+                  <div className="stone-gallery-card-media">
+                    <button
+                      type="button"
+                      className="stone-gallery-card-open"
+                      onClick={() => setSelectedStone(stone)}
+                      aria-label={`Inspect ${stone.name}`}
                     >
-                      {formatType(stone.type)}
+                      <StoneVisual
+                        stone={stone}
+                        alt={stone.name}
+                        className="stone-gallery-swatch"
+                        height={225}
+                        canvasRef={(node) => {
+                          if (node) {
+                            cardCanvasRefs.current.set(stone.name, node)
+                          } else {
+                            cardCanvasRefs.current.delete(stone.name)
+                          }
+                        }}
+                      />
+                      <span className="stone-gallery-inspect">Inspect slab <span aria-hidden="true">+</span></span>
+                    </button>
+                    <button
+                      type="button"
+                      className="stone-gallery-favorite"
+                      onClick={() => toggleSavedStone(stone.name)}
+                      aria-label={savedStones.includes(stone.name) ? `Remove ${stone.name} from saved stones` : `Save ${stone.name}`}
+                      aria-pressed={savedStones.includes(stone.name)}
+                    >
+                      {savedStones.includes(stone.name) ? '♥' : '♡'}
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="stone-gallery-card-body"
+                    onClick={() => setSelectedStone(stone)}
+                  >
+                    <span className="stone-gallery-card-name">{stone.name}</span>
+                    <span className="stone-gallery-card-meta">
+                      {formatType(stone.type)} <span aria-hidden="true">·</span> {stone.origin}
                     </span>
-                  </span>
-                </button>
-              )
-            })}
+                    <span className="stone-gallery-card-facts">
+                      <span>{stone.best}</span>
+                      <span>{stone.dur} durability</span>
+                    </span>
+                  </button>
+                </article>
+              ))}
             </div>
           ) : (
             <div className="stone-gallery-empty">No stone samples matched that search.</div>
